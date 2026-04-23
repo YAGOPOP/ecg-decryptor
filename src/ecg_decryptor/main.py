@@ -1,17 +1,20 @@
 from .functions import choose_mode, get_info
 from os import makedirs
+import os
 from docxtpl import DocxTemplate
 from importlib.resources import files
 
-template_path = files("ecg_decryptor").joinpath("assets/template.docx")
 
 def main():
-    makedirs("output", exist_ok=True)
+    template_path = files("ecg_decryptor").joinpath("assets/template.docx")
+    save_dir = os.path.join(os.getcwd(), "output")
+    makedirs(save_dir, exist_ok=True)
+
     while True:
         modef = choose_mode()
         if modef != 0:
             result = get_info(modef)
-            docname = f"./output/ЭКГ {result["name"]}.docx"
+            docname = f"{save_dir}/ЭКГ {result["name"]}.docx"
             doc = DocxTemplate(template_path)
             doc.render(result)
             doc.save(docname)
